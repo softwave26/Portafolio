@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora - Valeria</title>
+  <style>
+    :root {
+      --bg: #ffe6f0;
+      --card: #fff;
+      --accent: #d63384;
+      --accent-dark: #c2185b;
+      --text: #333;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display:flex;
+      min-height:100vh;
+      align-items:flex-start;
+      justify-content:center;
+      padding:40px 20px;
+    }
+    .wrap{
+      width:360px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+      padding:22px;
+      text-align:center;
+    }
+    header{
+      background:var(--accent);
+      color:#fff;
+      padding:14px;
+      border-radius:10px;
+      margin:-22px -22px 18px -22px;
+    }
+    header h1{ margin:0; font-size:18px; }
+    .inputs{ display:flex; gap:8px; justify-content:center; margin-bottom:12px; }
+    input[type=number]{
+      width:140px; padding:10px 12px; border-radius:8px; border:1px solid #ddd;
+      font-size:16px;
+    }
+    .buttons{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+    button{
+      flex:1 1 45%;
+      min-width:120px;
+      padding:10px 8px;
+      border-radius:8px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+    button:hover{ background:var(--accent-dark); }
+    #resultado{
+      margin-top:14px;
+      font-size:18px;
+      font-weight:700;
+      color:var(--text);
+    }
+    footer{
+      margin-top:18px; background:#fff0f6; padding:10px; border-radius:8px; font-size:13px;
+    }
+    .small { font-size:13px; color:#666; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>➕ Calculadora Interactiva ➖</h1>
+      <div class="small">Hecha por Valeria — práctica con JavaScript</div>
+    </header>
+
+    <div class="inputs">
+      <input id="num1" type="number" placeholder="Número 1" />
+      <input id="num2" type="number" placeholder="Número 2" />
+    </div>
+
+    <div class="buttons">
+      <button id="btnSum">Sumar</button>
+      <button id="btnSub">Restar</button>
+      <button id="btnMul">Multiplicar</button>
+      <button id="btnDiv">Dividir</button>
+    </div>
+
+    <div id="resultado">Resultado: —</div>
+
+    <footer>
+      <div class="small">Consejo: si el resultado aparece "NaN" ingresa números válidos.</div>
+      <a href="../index.html" style="display:inline-block;margin-top:8px;text-decoration:none;color:var(--accent);">⬅️ Volver al portafolio</a>
+    </footer>
+  </div>
+
+  <script>
+    // Referencias
+    const n1 = document.getElementById('num1');
+    const n2 = document.getElementById('num2');
+    const res = document.getElementById('resultado');
+    const sum = document.getElementById('btnSum');
+    const sub = document.getElementById('btnSub');
+    const mul = document.getElementById('btnMul');
+    const div = document.getElementById('btnDiv');
+
+    // Función segura para leer números
+    function valNum(x){
+      const v = parseFloat(x);
+      return Number.isFinite(v) ? v : null;
+    }
+
+    function mostrar(r){
+      res.textContent = 'Resultado: ' + r;
+    }
+
+    function mostrarError(msg){
+      res.textContent = 'Error: ' + msg;
+    }
+
+    sum.addEventListener('click', () => {
+      const a = valNum(n1.value), b = valNum(n2.value);
+      if(a === null || b === null) return mostrarError('Ingresa números válidos');
+      mostrar(a + b);
+    });
+
+    sub.addEventListener('click', () => {
+      const a = valNum(n1.value), b = valNum(n2.value);
+      if(a === null || b === null) return mostrarError('Ingresa números válidos');
+      mostrar(a - b);
+    });
+
+    mul.addEventListener('click', () => {
+      const a = valNum(n1.value), b = valNum(n2.value);
+      if(a === null || b === null) return mostrarError('Ingresa números válidos');
+      mostrar(a * b);
+    });
+
+    div.addEventListener('click', () => {
+      const a = valNum(n1.value), b = valNum(n2.value);
+      if(a === null || b === null) return mostrarError('Ingresa números válidos');
+      if(b === 0) return mostrarError('No se puede dividir entre 0');
+      mostrar(a / b);
+    });
+  </script>
+</body>
+</html>
+
